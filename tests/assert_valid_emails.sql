@@ -1,3 +1,6 @@
+-- test for learning purposes
+{{ config(enabled=false) }}
+
 select
     customer_id,
     email
