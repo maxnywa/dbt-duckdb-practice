@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Final orders table with total payment amount in USD"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: amount_usd
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - placed
+                  - shipped
+                  - completed
+                  - returned
+                  - cancelled
+
+  - name: dim_customers
+    description: "Customer dimension table with order metrics and LTV"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        tests:
+          - not_null
+      - name: lifetime_value
+        tests:
+          - not_null
+      - name: email
+        tests:
+          - not_null
